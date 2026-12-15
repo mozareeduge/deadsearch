@@ -236,7 +236,7 @@
 
     if (fa) {
       var faText = textEl(big, {
-        x: rightX, y: BIG.y + 58, 'text-anchor': 'end',
+        x: rightX, y: BIG.y + 58, 'text-anchor': 'start',
         'font-size': '44', fill: 'var(--ink)', direction: 'rtl'
       }, fa, 'fa');
       big.appendChild(faText);
