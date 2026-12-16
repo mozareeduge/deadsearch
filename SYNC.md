@@ -2,22 +2,32 @@
 
 Local build is the source of truth. GitHub Pages is a read-only mirror.
 
-## Deploy
+## Repo
 
-From the repo root:
+`https://github.com/mozareeduge/deadsearch` (branch `main`)
+
+The local Three.js build lives in `docs/` at repo root and is served by GitHub Pages from `main /docs`:
+
+`https://mozareeduge.github.io/deadsearch/` → `docs/index.html`
+
+## Deploy (push-to-deploy)
+
+From this repo root, the source of truth is:
 
 ```
-git add others/deadsearch-figma/local .github SYNC.md
+others/deadsearch-figma/local/
+  index.html  main.js  style.css  geometry.js
+```
+
+To publish a change, copy `others/deadsearch-figma/local/` into `docs/` of the `deadsearch` repo, then:
+
+```
+git add docs
 git commit -m "describe the change"
 git push main
 ```
 
-`git push main` triggers the GitHub Actions workflow (`.github/workflows/pages.yml`),
-which copies `others/deadsearch-figma/local/` and deploys it to GitHub Pages.
-
-## Pages URL
-
-`https://mozareeduge.github.io/deadsearch/`
+`git push main` rebuilds GitHub Pages (static deploy from `docs/`). Pages is read-only; local is source of truth.
 
 ## Offline use
 
