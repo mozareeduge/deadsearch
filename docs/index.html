@@ -1,36 +1,12 @@
 <!doctype html>
-<html lang="fa" dir="ltr">
-<head>
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DeadSearch</title>
-<link rel="stylesheet" href="style.css">
-<style>
-  #stage { position: relative; width: 1920px; height: 1080px; margin: 0 auto; background: #E2E7E6; overflow: hidden; border: 1px solid #8C9798; }
-  canvas { display: block; width: 1920px; height: 1080px; }
-  #text-layer { position: absolute; inset: 0; pointer-events: none; }
-  .t { position: absolute; font-family: 'Fragment Mono', 'Courier New', monospace; color: #12181A; white-space: nowrap; pointer-events: none; }
-  .t.persian { font-family: 'Noto Naskh Arabic', 'Times New Roman', serif; direction: rtl; text-align: right; }
-  .t.secondary { color: #566062; }
-  .t.line { color: #8C9798; }
-  .t.here { color: #1D36C9; }
-  .hit { position: absolute; background: transparent; border: none; margin: 0; padding: 0; cursor: pointer; z-index: 5; }
-  #hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; color: #566062; font-family: 'Fragment Mono', monospace; font-size: 20px; text-align: center; line-height: 1.5; }
-</style>
-</head>
-<body>
-  <div id="stage">
-    <canvas id="gl"></canvas>
-    <div id="text-layer"></div>
-    <div id="hint">Click an entity to approach it&hellip;</div>
-  </div>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://esm.sh/three@0.168.0"
-      }
-    }
-  </script>
-  <script type="module" src="main.js"></script>
-</body>
+<meta name="description" content="A traversable reconstruction of the Behesht-e Zahra grave search, by Mohammad Zare (Mozare).">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="alternate" href="research/index.html" title="Research annex">
+<main aria-label="DeadSearch"></main>
+<script src="geometry.js?v=3"></script>
+<script src="main.js?v=3"></script>
 </html>

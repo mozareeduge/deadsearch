@@ -1,45 +1,20 @@
-# DeadSearch — sync model
+# DeadSearch on GitHub Pages
 
-Local build is the source of truth. GitHub Pages is a read-only mirror.
+[Open the work](https://mozareeduge.github.io/deadsearch/) · [Research annex](https://mozareeduge.github.io/deadsearch/research/)
 
-## Repo
+Pages serves the docs directory on main. Open docs/index.html directly for offline use.
+The original SVG drawings are bundled in geometry.js. The browser uses native SVG and local fonts.
+The repository root and others/deadsearch-figma/local are earlier editions.
 
-`https://github.com/mozareeduge/deadsearch` (branch `main`)
+Click an entity to approach it. Click empty space to return, or press Escape.
+Drag the opening field to see its reverse. DeadSearch returns to the field.
+Follow /bzo for research, sources and reproduction files.
 
-The local Three.js build lives in `docs/` at repo root and is served by GitHub Pages from `main /docs`:
+Run the browser checks with Python and Playwright Chromium installed.
 
-`https://mozareeduge.github.io/deadsearch/` → `docs/index.html`
+    python tests/pages.py
+    git add docs
+    git commit -m "Update DeadSearch"
+    git push origin main
+    python tests/pages.py https://mozareeduge.github.io/deadsearch/
 
-## Deploy (push-to-deploy)
-
-From this repo root, the source of truth is:
-
-```
-others/deadsearch-figma/local/
-  index.html  main.js  style.css  geometry.js
-```
-
-To publish a change, copy `others/deadsearch-figma/local/` into `docs/` of the `deadsearch` repo, then:
-
-```
-git add docs
-git commit -m "describe the change"
-git push main
-```
-
-`git push main` rebuilds GitHub Pages (static deploy from `docs/`). Pages is read-only; local is source of truth.
-
-## Offline use
-
-No build step. Open `others/deadsearch-figma/local/index.html` directly in a browser,
-or serve it locally:
-
-```
-python -m http.server 8000
-# then open http://localhost:8000/others/deadsearch-figma/local/index.html
-```
-
-## Direction of sync
-
-local `main` → GitHub Pages (one-way mirror). Pages is never edited directly;
-Figma is cloud-only and not part of the local↔cloud sync.

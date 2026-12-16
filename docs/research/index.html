@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeadSearch — Research annex</title>
+<meta name="description" content="Research annex for DeadSearch by Mozare (Mohammad Zare): source register, model, indices, and reproduction files.">
+<style>
+:root{
+  --film:#E2E7E6;
+  --ink:#12181A;
+  --secondary:#566062;
+  --line:#8C9798;
+  --here:#1D36C9;
+}
+*{box-sizing:border-box;}
+html{background:var(--film);}
+body{
+  margin:0;
+  background:var(--film);
+  color:var(--ink);
+  font-family:"Fragment Mono",ui-monospace,Consolas,monospace;
+  font-size:17px;
+  line-height:1.65;
+  font-weight:400;
+}
+main{max-width:920px;margin:0 auto;padding:32px 20px 64px;}
+header{border-bottom:1px solid var(--ink);padding-bottom:24px;margin-bottom:28px;}
+h1{font-size:34px;line-height:1.2;font-weight:400;margin:8px 0 8px;letter-spacing:0;}
+h2{font-size:21px;line-height:1.35;font-weight:400;margin:0 0 16px;letter-spacing:0;}
+h3{font-size:17px;line-height:1.4;font-weight:400;margin:28px 0 10px;letter-spacing:0;}
+p{margin:0 0 14px;max-width:72ch;}
+ul,ol{margin:0 0 18px;padding-left:24px;max-width:72ch;}
+li{margin:0 0 8px;}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+a:hover{color:var(--here);}
+a:focus{color:var(--here);outline:2px solid var(--here);outline-offset:2px;}
+code{font-family:"Fragment Mono",ui-monospace,Consolas,monospace;font-size:0.94em;}
+.fa{font-family:"Noto Naskh Arabic","Fragment Mono",ui-monospace,Consolas,monospace;letter-spacing:0;}
+.secondary{color:var(--secondary);}
+.meta{margin:0 0 18px;font-size:15px;}
+.subtitle{font-size:20px;margin:0 0 10px;}
+.contents-title{font-size:15px;color:var(--secondary);margin:0 0 10px;text-transform:uppercase;}
+nav{margin-bottom:40px;}
+nav ol{padding-left:28px;}
+nav li{margin:0 0 6px;}
+section{border-top:1px solid var(--line);padding-top:26px;margin-top:44px;}
+.table-wrap{overflow-x:auto;margin:0 0 18px;}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5;}
+caption{text-align:left;color:var(--secondary);padding:0 0 8px;font-size:14px;}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{color:var(--secondary);font-weight:400;border-bottom:1px solid var(--ink);white-space:nowrap;}
+blockquote{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  margin:0 0 18px;
+  padding:16px 4px;
+  font-size:18px;
+  line-height:1.9;
+  max-width:72ch;
+}
+.note{font-size:14px;color:var(--secondary);}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;font-size:14px;color:var(--secondary);}
+@media (max-width:640px){
+  body{font-size:16px;}
+  main{padding:24px 16px 48px;}
+  h1{font-size:28px;}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <p class="meta"><a href="../">DeadSearch — the work</a></p>
+  <h1>DeadSearch</h1>
+  <p class="subtitle">Research annex</p>
+  <p class="secondary">Mozare (Mohammad Zare) · <code>/bzo</code> · <span class="fa" lang="fa" dir="rtl">سامانه بهشت زهرا</span> · inspected 2026-12-13</p>
+  <p>This annex is the second half of the work. The artwork stays wordless.</p>
+  <p>Here every number and every string can be verified.</p>
+</header>
+
+<nav aria-label="Contents">
+  <p class="contents-title">Contents</p>
+  <ol>
+    <li><a href="#s1">What was found</a></li>
+    <li><a href="#s2">Source register</a></li>
+    <li><a href="#s3">The model</a></li>
+    <li><a href="#s4">The indices</a></li>
+    <li><a href="#s5">What escapes the ERD</a></li>
+    <li><a href="#s6"><span class="fa" lang="fa" dir="rtl">مکرر</span> — repeat rows</a></li>
+    <li><a href="#s7">Technique</a></li>
+    <li><a href="#s8">Precedents</a></li>
+    <li><a href="#s9">Ethics and evidence</a></li>
+    <li><a href="#s10">Known unknowns</a></li>
+    <li><a href="#s11">Files and reproduction</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2>1. What was found</h2>
+  <p><code>DeadSearch</code> is the real name of the software module behind the public grave search of <span class="fa" lang="fa" dir="rtl">سامانه بهشت زهرا</span>, Tehran's Behesht-e Zahra cemetery.</p>
+  <p>The page is <code>/bzo</code>. Its DNN control pattern is <code>dnn$ctr1877$DeadSearch$…</code>.</p>
+  <p>Nobody wrote this module for the artwork. The artwork passes through its interface to the model underneath.</p>
+  <p>Five translations already happened before the artist arrived. The work adds the sixth.</p>
+  <ol>
+    <li>Reality → a data model. A person becomes <code>DECEASED</code>. A place becomes <code>SECTION</code>.</li>
+    <li>Model → procedures. <code>myFunction()</code> and <code>routing(part)</code>.</li>
+    <li>Procedures → an interface. The <code>/bzo</code> form.</li>
+    <li>The observed interface → a reconstructed model. <code>research/source/ERD.md</code>.</li>
+    <li>The model → calculated properties. <code>research/source/centrality.py</code>.</li>
+    <li>Those properties → a space a visitor can enter. This work.</li>
+  </ol>
+  <p>The diagram is the artwork. It does not illustrate a story about the cemetery.</p>
+  <p>Names, identifiers, numbers and structure are found, not written for the piece.</p>
+</section>
+
+<section id="s2">
+  <h2>2. Source register</h2>
+  <p>Most English names in the model are not on the page.</p>
+  <p>Only the terms in Table A were observed on the live page.</p>
+  <p>Full control pattern: <code>id = dnn_ctr1877_DeadSearch_&lt;name&gt;</code> and <code>name = dnn$ctr1877$DeadSearch$&lt;name&gt;</code>. The DNN module number is <code>1877</code>.</p>
+
+  <h3>Table A — real page identifiers</h3>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th scope="col">Term exactly as on page</th><th scope="col">Where / type</th><th scope="col">Model equivalent</th><th scope="col">Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>DeadSearch</code></td><td>DNN module name, <code>ctr1877</code></td><td>— (the whole search module)</td><td>observed</td></tr>
+      <tr><td><code>txtname</code></td><td>text input; placeholder <span class="fa" lang="fa" dir="rtl">نام (الزامی میباشد)</span></td><td><code>DECEASED.first_name</code> / <code>SEARCH_QUERY.q_name</code></td><td>observed — small <code>n</code>: <code>txtname</code>, not <code>txtName</code></td></tr>
+      <tr><td><code>txtFamily</code></td><td>text input; placeholder <span class="fa" lang="fa" dir="rtl">نام خانوادگی (الزامی میباشد)</span></td><td><code>DECEASED.family_name</code> / <code>q_family</code></td><td>observed</td></tr>
+      <tr><td><code>txtFatherName</code></td><td>text input; placeholder <span class="fa" lang="fa" dir="rtl">نام پدر</span></td><td><code>DECEASED.father_name</code> / <code>q_father</code></td><td>observed</td></tr>
+      <tr><td><code>txtPart</code></td><td>text input; placeholder <span class="fa" lang="fa" dir="rtl">قطعه</span></td><td><code>SECTION.part_code</code> / <code>q_part</code></td><td>observed — page says Part, not Section</td></tr>
+      <tr><td><code>txtDateFrom</code> / <code>txtDateTo</code></td><td>text inputs with Jalali datepicker, <code>yy/m/d</code>; placeholders <span class="fa" lang="fa" dir="rtl">تاریخ دفن از</span> / <span class="fa" lang="fa" dir="rtl">تاریخ دفن تا</span></td><td><code>q_burial_from</code> / <code>q_burial_to</code></td><td>observed</td></tr>
+      <tr><td><code>btnSearch</code></td><td>submit input, value <span class="fa" lang="fa" dir="rtl">جستجو</span>, <code>onclick="return myFunction();"</code></td><td>the act of submitting <code>SEARCH_QUERY</code></td><td>observed</td></tr>
+      <tr><td><code>myFunction()</code></td><td>inline validation function; reads only local <code>name</code> and <code>family</code> via <code>getElementById</code></td><td>required name + family rule</td><td>observed</td></tr>
+      <tr><td><code>namevalidate</code> / <code>familyvalidate</code></td><td>red <code>*</code> labels beside the first two fields</td><td>visual mark of required fields</td><td>observed</td></tr>
+      <tr><td><code>routing(part)</code></td><td>inline routing function; <code>Loc = part.toString()</code>, <code>add = ""</code>, <code>isMobile</code></td><td><code>ROUTE_TARGET</code> / <code>SECTION</code> lat,lng in the model only</td><td>observed — page has only the <code>add</code> string, no separate <code>lat</code>/<code>lng</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Table B — model-only names</h3>
+  <p>These names belong to the reconstructed model. They are not page variables.</p>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th scope="col">Model-only name</th><th scope="col">Status</th><th scope="col">Nearest real page term</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>DECEASED</code>, <code>BURIAL</code>, <code>GRAVE</code>, <code>VISITOR</code>, <code>ROUTE_TARGET</code></td><td>conceptual / inferred</td><td>none — page has only search fields and a results table</td></tr>
+      <tr><td><code>SECTION</code>, <code>part_code</code>, <code>lat</code>, <code>lng</code> (separate)</td><td>conceptual / planned</td><td><code>txtPart</code>; parameter <code>part</code> / <code>Loc</code>; the <code>add</code> string</td></tr>
+      <tr><td><code>ROW_IN_SECTION</code> / <code>ROWS</code>, <code>row_code</code>, <code>base_no</code>, <code>is_repeat</code></td><td>conceptual / planned</td><td>only Persian page text <span class="fa" lang="fa" dir="rtl">ردیف</span> and <span class="fa" lang="fa" dir="rtl">مکرر</span>; no English identifier</td></tr>
+      <tr><td><code>SEARCH_QUERY</code> / <code>SEARCH_LOG</code>, <code>SEARCH_MATCH</code>, <code>MATCH</code></td><td>conceptual / planned</td><td><code>btnSearch</code> + <code>myFunction()</code> (submission); storage not observed</td></tr>
+      <tr><td><code>CEMETERY_ORG</code> / <code>CEMETERY</code>, <code>first_name</code>, <code>family_name</code>, <code>father_name</code>, <code>birth_date_jalali</code>, <code>burial_date_jalali</code></td><td>conceptual / planned</td><td>Persian labels and placeholders; JS variables observed only <code>name</code> and <code>family</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="s3">
+  <h2>3. The model</h2>
+  <p>The reconstructed conceptual model has 10 entities and 9 relations.</p>
+  <p>It is a tree: 10 nodes, 9 edges, 1 connected component.</p>
+
+  <h3>Entities</h3>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th scope="col">Identifier</th><th scope="col">Persian name</th><th scope="col">Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>CEMETERY_ORG</code></td><td><span class="fa" lang="fa" dir="rtl">سازمان آرامستان</span></td><td>conceptual</td></tr>
+      <tr><td><code>SECTION</code></td><td><span class="fa" lang="fa" dir="rtl">قطعه</span></td><td>conceptual; page says Part</td></tr>
+      <tr><td><code>ROW_IN_SECTION</code></td><td><span class="fa" lang="fa" dir="rtl">ردیف</span></td><td>conceptual; <span class="fa" lang="fa" dir="rtl">مکرر</span> observed in page text</td></tr>
+      <tr><td><code>GRAVE</code></td><td><span class="fa" lang="fa" dir="rtl">قبر</span></td><td>inferred</td></tr>
+      <tr><td><code>BURIAL</code></td><td><span class="fa" lang="fa" dir="rtl">دفن</span></td><td>conceptual junction</td></tr>
+      <tr><td><code>DECEASED</code></td><td><span class="fa" lang="fa" dir="rtl">متوفی</span></td><td>conceptual; fields observed</td></tr>
+      <tr><td><code>ROUTE_TARGET</code></td><td><span class="fa" lang="fa" dir="rtl">مقصد مسیر</span></td><td>proxy for an observed function; not stored</td></tr>
+      <tr><td><code>MATCH</code></td><td><span class="fa" lang="fa" dir="rtl">تطبیق</span></td><td>conceptual; no join table observed</td></tr>
+      <tr><td><code>SEARCH_QUERY</code></td><td><span class="fa" lang="fa" dir="rtl">پرس‌وجو</span></td><td>conceptual; storage not established</td></tr>
+      <tr><td><code>VISITOR</code></td><td><span class="fa" lang="fa" dir="rtl">مراجعه‌کننده</span></td><td>anonymous; not stored</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Relations</h3>
+  <p>Direction is FK direction: referencing entity → referenced entity.</p>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th scope="col">FK direction</th><th scope="col">Cardinality</th><th scope="col">Reading</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>SECTION → CEMETERY_ORG</code></td><td>1:N</td><td>organisation 1:N sections; FK on <code>SECTION</code></td></tr>
+      <tr><td><code>ROW_IN_SECTION → SECTION</code></td><td>1:N</td><td>section 1:N rows</td></tr>
+      <tr><td><code>GRAVE → ROW_IN_SECTION</code></td><td>1:N</td><td>row 1:N graves</td></tr>
+      <tr><td><code>BURIAL → GRAVE</code></td><td>1:N</td><td>grave 1:N burials over time</td></tr>
+      <tr><td><code>BURIAL → DECEASED</code></td><td>1:N</td><td>deceased 1:N burials (usually 1)</td></tr>
+      <tr><td><code>ROUTE_TARGET → SECTION</code></td><td>0..1</td><td>section 0..1 route target, in JS code</td></tr>
+      <tr><td><code>SEARCH_QUERY → VISITOR</code></td><td>1:N</td><td>visitor 1:N queries</td></tr>
+      <tr><td><code>MATCH → SEARCH_QUERY</code></td><td>0:N</td><td>query 0:N matches</td></tr>
+      <tr><td><code>MATCH → BURIAL</code></td><td>0:N</td><td>burial 0:N times in results</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Two backbones: place — organisation → section → row → grave → burial; finding — visitor → query → match → burial.</p>
+</section>
+
+<section id="s4">
+  <h2>4. The indices</h2>
+  <p>Five indices are computed from the conceptual model: Degree, Betweenness, PageRank, Harmonic, K-core.</p>
+  <p>Method and script: <code>source/CENTRALITY.md</code> and <code>source/centrality.py</code>, Python standard library only.</p>
+  <p>Composite score: <code>100 × (0.30·DegreeCent + 0.25·InCent + 0.25·Betweenness + 0.20·PageRank/max(PageRank))</code>.</p>
+  <p>That score is a relative structural score inside this model. It is not a probability and not a percentage of real importance.</p>
+
+  <div class="table-wrap">
+  <table>
+    <caption>Conceptual model, N=10, ordered by composite rank.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Rank</th><th scope="col">Entity</th><th scope="col">Degree</th><th scope="col">Betweenness</th><th scope="col">PageRank</th><th scope="col">Harmonic</th><th scope="col">K-core</th><th scope="col">Composite score</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><code>SECTION</code></td><td>3</td><td>0.417</td><td>0.186</td><td>0.522</td><td>1</td><td>44.01</td></tr>
+      <tr><td>2</td><td><code>BURIAL</code></td><td>3</td><td>0.639</td><td>0.069</td><td>0.574</td><td>1</td><td>35.41</td></tr>
+      <tr><td>3</td><td><code>ROW_IN_SECTION</code></td><td>2</td><td>0.500</td><td>0.114</td><td>0.513</td><td>1</td><td>32.99</td></tr>
+      <tr><td>4</td><td><code>GRAVE</code></td><td>2</td><td>0.556</td><td>0.077</td><td>0.528</td><td>1</td><td>30.83</td></tr>
+      <tr><td>5</td><td><code>CEMETERY_ORG</code></td><td>1</td><td>0.000</td><td>0.206</td><td>0.366</td><td>1</td><td>26.11</td></tr>
+      <tr><td>6</td><td><code>SEARCH_QUERY</code></td><td>2</td><td>0.222</td><td>0.069</td><td>0.439</td><td>1</td><td>21.66</td></tr>
+      <tr><td>7</td><td><code>MATCH</code></td><td>2</td><td>0.389</td><td>0.048</td><td>0.498</td><td>1</td><td>21.06</td></tr>
+      <tr><td>8</td><td><code>VISITOR</code></td><td>1</td><td>0.000</td><td>0.106</td><td>0.332</td><td>1</td><td>16.44</td></tr>
+      <tr><td>9</td><td><code>DECEASED</code></td><td>1</td><td>0.000</td><td>0.077</td><td>0.396</td><td>1</td><td>13.61</td></tr>
+      <tr><td>10</td><td><code>ROUTE_TARGET</code></td><td>1</td><td>0.000</td><td>0.048</td><td>0.366</td><td>1</td><td>8.01</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>The 23/36 derivation</h3>
+  <p>The graph is a tree. Betweenness is therefore the number of pairs whose only path passes through a node, divided by all pairs.</p>
+  <p>Remove <code>BURIAL</code>. The model falls into three parts of 5, 3 and 1 entities.</p>
+  <p>Pairs that passed through <code>BURIAL</code>: <code>(5×3)+(5×1)+(3×1) = 23</code>.</p>
+  <p>All pairs: <code>C(9,2) = 36</code>.</p>
+  <p>So <code>BURIAL</code> betweenness is <code>23/36 = 0.639</code>. That fraction is also the found calculation shown inside <code>BURIAL</code> in the artwork.</p>
+
+  <h3>K-core: a kept negative result</h3>
+  <p>Every entity has K-core 1.</p>
+  <p>In a tree, peeling leaves removes the whole graph. No node forms a higher core.</p>
+  <p>The empty result is kept. In the artwork, choosing K-core changes nothing: ten identical volumes.</p>
+
+  <h3><code>DECEASED</code>: leaf in the graph, first in records</h3>
+  <p><code>DECEASED</code> has degree 1, betweenness 0.000, and composite rank 9/10.</p>
+  <p>It hangs from <code>BURIAL</code> alone. In graph terms it is a leaf.</p>
+  <p>By record cardinality, <code>DECEASED</code> + <code>BURIAL</code> rank first in the ERD.</p>
+  <p>These are different axes. Centrality counts connections. Cardinality counts records. The exact record count is unknown.</p>
+  <p>Graph lightness is not domain simplicity. Identity is built inside the single <code>DECEASED</code> node from name, family name and father's name, plus dates.</p>
+
+  <h3>PageRank artefact</h3>
+  <p><code>CEMETERY_ORG</code> has the highest PageRank, 0.206, despite degree 1.</p>
+  <p>Directed FK edges point up the place chain toward this root leaf. Dangling nodes distribute their score uniformly.</p>
+  <p>So the root leaf accumulates PageRank. <code>SECTION</code> benefits from the same effect.</p>
+  <p>This is an artefact of directed PageRank, not importance. Read PageRank beside betweenness.</p>
+  <p>In the artwork, PageRank makes <code>CEMETERY_ORG</code> lie lowest. The artefact is kept visible.</p>
+</section>
+
+<section id="s5">
+  <h2>5. What escapes the ERD</h2>
+  <p>The decisive dependency in the live system is code, not a foreign key.</p>
+  <p><code>routing(part)</code> takes a part code and sets <code>Loc = part.toString()</code>.</p>
+  <p>Inside, a <code>switch</code> holds hardcoded coordinates in the string <code>add</code>.</p>
+  <p>The switch was counted again: 176 cases, codes from 1 to 326, including 504.</p>
+  <p>There are gaps. For example, codes 52–54 and 58–65 are missing.</p>
+  <p>Only one coordinate is reproduced here, the example quoted in the source study: <code>add = "35.527031,51.381037"</code>, case 504. The other 175 are not reproduced.</p>
+  <p>After the switch, the destination is opened with <code>window.open</code> — Google Maps, or <code>geo:</code> on mobile. In the artwork, nothing is opened.</p>
+  <p>The <code>default:</code> branch is empty. <code>default:</code> is followed by empty space.</p>
+  <p>A code missing from the switch therefore leaves <code>add</code> empty. No route opens. It fails silently.</p>
+  <p>Precedence note, observed: the page writes <code>if (!Loc == "")</code> and <code>if (!add == "")</code>.</p>
+  <p>By operator precedence, <code>!Loc</code> is evaluated first, then compared with <code>""</code>. This is accidentally-correct code, not a direct empty-string comparison.</p>
+  <p><code>ROUTE_TARGET</code> in the model is only a proxy for this function. It is not stored.</p>
+  <p><code>myFunction()</code> also escapes the ERD as a rule: name and family name are both required, or search does not start.</p>
+</section>
+
+<section id="s6">
+  <h2>6. <span class="fa" lang="fa" dir="rtl">مکرر</span> — repeat rows</h2>
+  <p>The system's own sentence, observed on the page:</p>
+  <blockquote lang="fa" dir="rtl" class="fa">در قطعات قدیمی، ردیف‌های تکراری که با عنوان مکرر (با شماره 500 و 600) از آنها یاد می‌شود، معمولاً در خارج از ردیف‌های مصوب قرار گرفته است. بطور مثال ردیف 502 = 2 مکرر و یا ردیف 648 = 148 مکرر</blockquote>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th scope="col">Base number</th><th scope="col">Repeat-series number</th><th scope="col">Display</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2</td><td>502</td><td><span class="fa" lang="fa" dir="rtl">۲ مکرر</span></td></tr>
+      <tr><td>148</td><td>648</td><td><span class="fa" lang="fa" dir="rtl">۱۴۸ مکرر</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Both spans are equal: 500.</p>
+  <p>Display has two layers: a base number and a repeat series.</p>
+  <p>A single integer would confuse 502 with an imaginary approved row 502.</p>
+  <p>Caption in the artwork, low right: <span class="fa" lang="fa" dir="rtl">خارج از ردیف‌های مصوب</span>.</p>
+</section>
+
+<section id="s7">
+  <h2>7. Technique</h2>
+  <p>Working name for the whole: structural appropriation / found computational form.</p>
+  <p>The artist does not add a statement about the material. The artist changes the conditions under which an existing structure becomes perceptible.</p>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th scope="col">Technique</th><th scope="col">In <code>DeadSearch</code></th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Found language</td><td><code>DeadSearch</code> as the title, capitals untouched; <code>txtname</code> keeps its small <code>n</code></td></tr>
+      <tr><td>Found procedure</td><td><code>routing(part)</code> with its 176 cases and its empty <code>default:</code></td></tr>
+      <tr><td>Found structure</td><td>the reconstructed entity system itself — 10 entities, 9 relations</td></tr>
+      <tr><td>Analytical composition</td><td>the five indices change the form; the k-core result is kept although it shows nothing</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Relations in the practice: <em>UNHAPPY Scenario</em> (found system language), <em>The Black Bird</em> (every source, name and relation has an address), <em>Power Outage</em> (nothing is simulated).</p>
+</section>
+
+<section id="s8">
+  <h2>8. Precedents</h2>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th scope="col">Precedent</th><th scope="col">Relation to <code>DeadSearch</code></th></tr>
+    </thead>
+    <tbody>
+      <tr><td>I/O/D, <em>The Web Stalker</em>, 1997</td><td>A browser that made the web's own link structure navigable; here a found model is entered instead.</td></tr>
+      <tr><td>Mark Lombardi, <em>Narrative Structures</em></td><td>Relational diagrams where connections are the drawing; here relations are computed and spatial, not narrated.</td></tr>
+      <tr><td>JODI, <code>wwwwwwwwwww.jodi.org</code></td><td>Found system language and interface code exposed as form; here <code>DeadSearch</code>, <code>txtname</code> and <code>routing(part)</code> are kept untouched.</td></tr>
+      <tr><td>Lev Manovich, 'Database as Symbolic Form', 1999</td><td>The database as a cultural form that organises the world; here the cemetery database model is taken literally as the space.</td></tr>
+      <tr><td>Johanna Drucker, 'Humanities Approaches to Graphical Display', 2011</td><td>Graphical display as constructed interpretation, not a transparent mirror; here each index re-forms the same model differently.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="s9">
+  <h2>9. Ethics and evidence</h2>
+  <ul>
+    <li>No personal records. No names, dates or graves of real people.</li>
+    <li>The only coordinate shown is the single example string quoted in the source study. The other 175 are not reproduced.</li>
+    <li>The page makes no network call and writes nothing. No analytics, cookies or storage. This annex also loads nothing from the network.</li>
+    <li>Every claim carries its status: <strong>observed</strong>, <strong>inferred</strong>, or <strong>unknown</strong>.</li>
+    <li>Entity names are model terms. Only the identifiers in ERD §0.5, Table A, belong to the page.</li>
+    <li>The proposed normalised schema in ERD §5 is not in the artwork. It is engineering, not the found arrangement.</li>
+  </ul>
+</section>
+
+<section id="s10">
+  <h2>10. Known unknowns</h2>
+  <ul>
+    <li>Real table names and database engine — unknown. DNN usually uses SQL Server; that is inferred, not observed.</li>
+    <li>Why codes are missing from the <code>switch</code> in <code>routing(part)</code>.</li>
+    <li>Whether the results-table row is the cemetery row. The first column 1, 2, 3, 4, 5 could be a cemetery row or a display row number — unverified.</li>
+    <li>Whether queries are logged. Storage of <code>SEARCH_QUERY</code> was not established.</li>
+    <li>An HTML witness of the page is held privately. It is not in this repository.</li>
+  </ul>
+</section>
+
+<section id="s11">
+  <h2>11. Files and reproduction</h2>
+  <ul>
+    <li><a href="../">DeadSearch — the work</a> (<code>../</code>)</li>
+    <li><a href="../data/model.json">../data/model.json</a> — the work's data: 10 entities, 9 edges, indices, positions, found strings</li>
+    <li><a href="../data/centrality.json">../data/centrality.json</a> — computed centrality output</li>
+    <li><a href="../data/centrality.csv">../data/centrality.csv</a> — the same computed table</li>
+    <li><a href="source/ERD.md">source/ERD.md</a> — reconstructed entity–relationship model; §0.5 is the source register</li>
+    <li><a href="source/CENTRALITY.md">source/CENTRALITY.md</a> — centrality method and results</li>
+    <li><a href="source/centrality.py">source/centrality.py</a> — reproduction script, Python standard library only</li>
+  </ul>
+  <p>To reproduce the indices, go to <code>research/source/</code> and run:</p>
+  <p><code>python centrality.py</code></p>
+  <p>That regenerates <code>centrality.json</code> and <code>centrality.csv</code> from the model in the script.</p>
+</section>
+
+<footer>
+  <p><code>DeadSearch</code> · research annex · <code>/bzo</code> · <span class="fa" lang="fa" dir="rtl">سامانه بهشت زهرا</span> · inspected 2026-12-13 · <a href="../">DeadSearch — the work</a></p>
+</footer>
+
+</main>
+</body>
+</html>
