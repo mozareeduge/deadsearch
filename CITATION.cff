@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you cite this work, please use the metadata below."
+title: "DeadSearch"
+abstract: >
+  A browser-native relational sculpture: the reconstructed entity-relationship
+  model of DeadSearch, the module behind the public grave search of سامانه
+  بهشت زهرا, Tehran. Ten entities and nine relations, found not written,
+  drawn as transparent volumes and threads, re-formed by five centrality
+  indices, and enterable entity by entity.
+authors:
+  - family-names: Zare
+    given-names: Mohammad
+    orcid: "https://orcid.org/0009-0002-9032-3614"
+    alias: Mozare
+type: software
+version: "0.1"
+date-released: 2026-12-15
+url: "https://mozareeduge.github.io/deadsearch/"
+repository-code: "https://github.com/mozareeduge/deadsearch"
+license-url: "https://github.com/mozareeduge/deadsearch/blob/main/RIGHTS.md"
+keywords:
+  - electronic literature
+  - artistic research
+  - entity-relationship model
+  - found computational form
+  - database aesthetics
+  - graph centrality
+  - born-digital artwork
+  - Iran

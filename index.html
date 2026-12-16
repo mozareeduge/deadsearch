@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeadSearch</title>
+<meta name="description" content="DeadSearch — the reconstructed entity–relationship model of the grave search of سامانه بهشت زهرا, as a traversable relational sculpture.">
+<style>
+@font-face{
+  font-family:"Naskh";
+  src:url("assets/fonts/NotoNaskhArabic-wght.ttf") format("truetype");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  --film:#E2E7E6;
+  --ink:#12181A;
+  --secondary:#566062;
+  --line:#8C9798;
+  --here:#1D36C9;
+  --mono:"Fragment Mono",ui-monospace,Consolas,monospace;
+}
+*{
+  box-sizing:border-box;
+}
+html,body{
+  height:100%;
+  margin:0;
+  padding:0;
+}
+body{
+  background:var(--film);
+  color:var(--ink);
+  font-family:var(--mono);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{
+  background:var(--here);
+  color:var(--film);
+}
+a{
+  color:inherit;
+}
+a:focus-visible,
+button:focus-visible,
+.entity:focus-visible{
+  outline:1px solid var(--here);
+  outline-offset:3px;
+}
+#stage{
+  position:fixed;
+  inset:0;
+  display:block;
+  width:100vw;
+  height:100vh;
+  background:var(--film);
+}
+#title{
+  position:fixed;
+  top:4vw;
+  left:4vw;
+  z-index:10;
+  font-family:var(--mono);
+  font-size:32px;
+  line-height:1;
+  letter-spacing:0;
+  color:var(--ink);
+  text-decoration:none;
+}
+#indices{
+  position:fixed;
+  left:4vw;
+  bottom:3vw;
+  z-index:10;
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:baseline;
+  gap:1.4em;
+  font-family:var(--mono);
+  font-size:13px;
+  line-height:1.4;
+}
+#indices button{
+  appearance:none;
+  margin:0;
+  padding:0;
+  border:0;
+  background:none;
+  color:var(--secondary);
+  font-family:inherit;
+  font-size:13px;
+  line-height:1.4;
+  cursor:pointer;
+  text-decoration:none;
+}
+#indices button:hover{
+  color:var(--ink);
+}
+#indices button[aria-pressed="true"]{
+  color:var(--ink);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:4px;
+}
+#source{
+  position:fixed;
+  right:4vw;
+  bottom:3vw;
+  z-index:10;
+  font-family:var(--mono);
+  font-size:13px;
+  line-height:1.4;
+  color:var(--secondary);
+  text-decoration:none;
+  white-space:nowrap;
+}
+#source:hover{
+  color:var(--ink);
+}
+#stage text{
+  font-family:var(--mono);
+  fill:var(--ink);
+}
+.thread{
+  stroke:var(--ink);
+  stroke-width:1px;
+  fill:none;
+  marker-end:url(#arrow);
+}
+.edge,
+.relation,
+.link{
+  stroke:var(--line);
+  stroke-width:1px;
+  fill:none;
+}
+.back,
+.box-back,
+.face-back{
+  fill:none;
+  stroke:var(--line);
+  stroke-width:1px;
+}
+.front,
+.box-front,
+.face-front,
+.front-face{
+  fill:var(--film);
+  fill-opacity:.88;
+  stroke:var(--ink);
+  stroke-width:1px;
+}
+.here,
+.box-here{
+  stroke:var(--here);
+  stroke-width:2px;
+}
+.entity{
+  cursor:pointer;
+  outline:none;
+}
+.entity:hover .front,
+.entity:focus .front,
+.entity:focus-visible .front,
+.entity:hover .box-front,
+.entity:focus .box-front,
+.entity:focus-visible .box-front,
+.entity:hover .face-front,
+.entity:focus .face-front,
+.entity:focus-visible .face-front,
+.entity:hover .front-face,
+.entity:focus .front-face,
+.entity:focus-visible .front-face{
+  stroke:var(--here);
+}
+.found{
+  font-family:var(--mono);
+  color:var(--ink);
+  fill:var(--ink);
+}
+.fa,[lang=fa]{
+  font-family:"Naskh",serif;
+  direction:rtl;
+  unicode-bidi:isolate;
+}
+.num{
+  font-family:var(--mono);
+  font-variant-numeric:tabular-nums;
+}
+.secondary{
+  color:var(--secondary);
+  fill:var(--secondary);
+}
+.label{
+  font-family:var(--mono);
+  color:var(--ink);
+  fill:var(--ink);
+}
+.caption{
+  font-family:var(--mono);
+  color:var(--secondary);
+  fill:var(--secondary);
+}
+@media (max-width:750px){
+  #title{
+    top:20px;
+    left:20px;
+    font-size:22px;
+  }
+  #indices{
+    left:20px;
+    bottom:20px;
+    flex-wrap:wrap;
+    max-width:62vw;
+    gap:.6em 1em;
+    font-size:11px;
+  }
+  #indices button{
+    font-size:11px;
+  }
+  #source{
+    right:20px;
+    bottom:20px;
+    font-size:11px;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  *,
+  *::before,
+  *::after{
+    animation:none !important;
+    transition:none !important;
+    scroll-behavior:auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<a id="title" href="#">DeadSearch</a>
+<svg id="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" aria-label="DeadSearch relational sculpture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10" fill="none" style="stroke:var(--ink)" stroke-width="1"></path>
+    </marker>
+  </defs>
+  <g id="scene"></g>
+</svg>
+<nav id="indices" aria-label="Centrality indices">
+  <button type="button" data-index="Betweenness" aria-pressed="true">Betweenness</button>
+  <button type="button" data-index="Degree" aria-pressed="false">Degree</button>
+  <button type="button" data-index="PageRank" aria-pressed="false">PageRank</button>
+  <button type="button" data-index="Harmonic" aria-pressed="false">Harmonic</button>
+  <button type="button" data-index="K-core" aria-pressed="false">K-core</button>
+</nav>
+<a id="source" href="research/">/bzo · <bdi lang="fa" dir="rtl">سامانه بهشت زهرا</bdi></a>
+<script src="assets/js/model.js"></script>
+<script src="assets/js/field.js"></script>
+<script src="assets/js/approach.js"></script>
+<script src="assets/js/opened.js"></script>
+</body>
+</html>
