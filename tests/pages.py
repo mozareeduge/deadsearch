@@ -51,5 +51,17 @@ with sync_playwright() as p:
    click('DeadSearch')
   t.get_by_role('link',name='/bzo').click()
   assert t.locator('#s11').count()==1
+  t.goto(url)
+  t.get_by_role('link',name='Statement',exact=True).click()
+  t.get_by_role('link',name='Open DECEASED').click()
+  assert t.get_by_text('txtFatherName',exact=True).is_visible()
+  t.keyboard.press('Escape')
+  t.get_by_role('link',name='Reading the diagram',exact=True).click()
+  assert t.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  for i in range(5):
+   t.locator('#guide dt a').nth(i).click()
+   assert frame()==i+1
+   t.go_back()
+  print(w,'statement and five index links passed')
  assert not errors
  b.close()

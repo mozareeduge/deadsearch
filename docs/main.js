@@ -4,7 +4,10 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const names = ['DECEASED','BURIAL','GRAVE','ROW_IN_SECTION','SECTION','ROUTE_TARGET','CEMETERY_ORG','MATCH','SEARCH_QUERY','VISITOR'];
 const indices = ['Betweenness','Degree','PageRank','Harmonic','K-core'];
 const trail = [];
-let current = 1;
+const reading = document.querySelector('nav');
+const entry = location.hash.slice(1);
+let current = names.includes(entry) ? names.indexOf(entry)+10 : Math.max(1,indices.indexOf(entry)+1);
+if(current!==1) trail.push(1);
 
 function element(tag, attributes) {
   const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -113,12 +116,14 @@ function render(animate=true) {
   const previous = new Map([...stage.querySelectorAll('[data-entity]')].map(g=>[g.dataset.entity,g.getBBox()]));
   const id=current;
   const mobile=portrait.matches;
-  const frame=mobile ? ({1:30,10:31,11:32}[id] || id) : id;
+  // The portrait overview omits depth. Keep the full plate when studying an index.
+  const frame=mobile && !(id===1 && location.hash==='#Betweenness') ? ({1:30,10:31,11:32}[id] || id) : id;
   const svg=mobile && id>=20 ? mobileStudy(id) : mobile && id>=12 && id<=19 ? mobileApproach(id) : plate(frame);
   stage.replaceChildren(svg);
   stage.dataset.frame=frame;
+  reading.hidden=id>6;
   const labels=texts(svg);
-  if(mobile && id===1){
+  if(frame===30){
     const link=element('text',{x:24,y:804,'font-family':'Fragment Mono','font-size':14,fill:'#566062'});
     link.textContent='/bzo'; svg.append(link); labels.push(link);
   }
@@ -169,14 +174,18 @@ function render(animate=true) {
   if(animate && !reduced.matches) svg.animate([{opacity:.25},{opacity:1}],{duration:280});
 }
 
-function go(id){
-  if(current===id) return;
+function go(id,fromIndex=false){
+  if(current===id && !(id===1 && location.hash)) return;
+  const label=indices[id-1];
+  const hash=label && fromIndex ? '#'+label : '';
+  if(location.hash!==hash) history.replaceState(null,'',location.pathname+location.search+hash);
   if(id===1) trail.length=0;
   else trail.push(current);
   current=id; render();
 }
 function back(){
   if(!trail.length) return;
+  if(location.hash) history.replaceState(null,'',location.pathname+location.search);
   current=trail.pop(); render();
 }
 let start;
@@ -187,7 +196,7 @@ stage.addEventListener('pointercancel',()=>start=null);
 stage.addEventListener('click',e=>{
   const btn=e.target.closest('[data-to]');
   if(e.target.closest('a')) return;
-  if(btn) go(+btn.dataset.to);
+  if(btn) go(+btn.dataset.to,indices.includes(btn.getAttribute('aria-label')));
   else if(start && Math.hypot(e.clientX-start[0],e.clientY-start[1])>24){
     if(current===1 || current===6) go(7-current);
   } else if(current>=10 && !e.target.closest('[data-entity]')) back();
@@ -199,7 +208,7 @@ window.addEventListener('keydown',e=>{
     if(current===1 || current===6) go(7-current);
   }
   if((e.key==='Enter'||e.key===' ') && e.target.dataset.to){
-    e.preventDefault(); go(+e.target.dataset.to);
+    e.preventDefault(); go(+e.target.dataset.to,indices.includes(e.target.getAttribute('aria-label')));
   }
 });
 portrait.addEventListener('change',()=>render(false));

@@ -6,6 +6,15 @@
 <title>DeadSearch — Research annex</title>
 <meta name="description" content="Research annex for DeadSearch by Mozare (Mohammad Zare): source register, model, indices, and reproduction files.">
 <style>
+@font-face{font-family:"Fragment Mono";src:url(../fonts/FragmentMono-Regular.ttf)}
+@font-face{font-family:"Noto Naskh Arabic";src:url(../fonts/NotoNaskhArabic-wght.ttf)}
+section,nav{scroll-margin-top:24px}
+#statement p:not(.meta){max-width:60ch;margin-bottom:1.35em}
+#guide dl{max-width:72ch;margin:28px 0}
+#guide dt{border-top:1px solid var(--line);padding-top:16px}
+#guide dd{margin:8px 0 24px}
+#guide strong{font-weight:400;color:var(--here)}
+#guide,#statement{overflow-wrap:anywhere}
 :root{
   --film:#E2E7E6;
   --ink:#12181A;
@@ -72,15 +81,14 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;font-si
 <main>
 
 <header>
-  <p class="meta"><a href="../">DeadSearch — the work</a></p>
+  <p class="meta"><a href="../index.html">DeadSearch — the work</a></p>
   <h1>DeadSearch</h1>
   <p class="subtitle">Research annex</p>
   <p class="secondary">Mozare (Mohammad Zare) · <code>/bzo</code> · <span class="fa" lang="fa" dir="rtl">سامانه بهشت زهرا</span> · inspected 2026-12-13</p>
-  <p>This annex is the second half of the work. The artwork stays wordless.</p>
-  <p>Here every number and every string can be verified.</p>
+  <p><a href="#statement">Artist’s statement</a> · <a href="#guide">Reading the diagram</a></p>
 </header>
 
-<nav aria-label="Contents">
+<nav id="contents" aria-label="Contents">
   <p class="contents-title">Contents</p>
   <ol>
     <li><a href="#s1">What was found</a></li>
@@ -96,6 +104,42 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;font-si
     <li><a href="#s11">Files and reproduction</a></li>
   </ol>
 </nav>
+
+<section id="statement">
+  <h2>Artist’s statement</h2>
+  <p>Suppose I am looking for two graves in Behesht-e Zahra, Tehran. A woman’s and her father’s. I can use his name to find her. To find him I have to write his name again, a little higher up on the same form.</p>
+  <p>How far can I follow the father’s name if I leave it where I first wrote it?</p>
+  <p>I reconstructed a model of the cemetery’s public grave search from the form and the code that runs in the browser. In <em>DeadSearch</em> you can move through the relations I drew. From a grave you can go to a burial and from there to the person buried. Beside <code>txtFatherName</code>, the field marked <span class="fa" lang="fa" dir="rtl">نام پدر</span> (father’s name), I drew a short horizontal line. I could find no way, from what was available to me on the page, to connect its other end to a particular grave.</p>
+  <p>Suppose now that I have found the man’s grave. I would like to know whether he had a daughter.</p>
+  <p class="meta">Mohammad Zare</p>
+  <p class="meta"><a href="../index.html#DECEASED">Open DECEASED</a> · <a href="#guide">Reading the diagram</a> · <a href="#contents">Research contents</a></p>
+</section>
+
+<section id="guide">
+  <h2>Reading the diagram</h2>
+  <h3>What does a line let me do?</h3>
+  <p>Start at <a href="../index.html#GRAVE">GRAVE</a>. You can go one way to the row it belongs to, or the other way to a burial. Why give the burial a place of its own? A grave can be used more than once. Its row can stay the same while the answer to “Who was buried here?” changes.</p>
+  <p>An <strong>entity–relationship diagram</strong> (ERD) describes what kinds of things a model keeps track of and how they relate. Each face here stands for a kind of thing, an <em>entity</em>. The one face marked GRAVE stands for every possible grave in the model. A line between two faces is a <em>relationship</em>. One grave can be associated with several burials. Each of those burials refers back to one grave. This is called a <em>one-to-many</em> relationship.</p>
+  <p>Open <a href="../index.html#DECEASED">DECEASED</a>. A father’s name appears inside the face. A detail carried by an entity is called an <em>attribute</em>. You can read it here. To follow it to another person would require a link the public form does not establish.</p>
+  <p class="note">The ten entities and nine relationships are a reconstruction from the public page. The cemetery’s internal database was unavailable. The <a href="#s2">source register</a> distinguishes the names on the page from those introduced in the model.</p>
+
+  <h3>Five ways to read the same drawing</h3>
+  <p>Think of a step as crossing one line. The distance from GRAVE to DECEASED is two steps, by way of BURIAL, however far apart they appear on screen. The five indices measure positions in this network. Each changes one feature of the drawing while keeping the same connections.</p>
+  <dl>
+    <dt><a href="../index.html#Betweenness">Betweenness</a> · depth</dt>
+    <dd>How often does the shortest path between two other entities pass through this one? Take BURIAL out of the drawing and 23 of the 36 pairs left behind lose their connection. That fraction gives BURIAL its depth. Open BURIAL and select <code>23/36</code> in the work to see the pieces separate.</dd>
+    <dt><a href="../index.html#Degree">Degree</a> · sheets</dt>
+    <dd>How many neighbours are one step away? BURIAL touches GRAVE, DECEASED and MATCH. Count its three sheets. DECEASED touches only BURIAL.</dd>
+    <dt><a href="../index.html#PageRank">PageRank</a> · vertical position</dt>
+    <dd>Imagine following the arrows, occasionally starting again at a random entity. Where would you spend the most time? Each entity passes its share along its outgoing arrows. Where there is no way out, the walk starts again. CEMETERY_ORG has only one neighbour, yet the arrows leading up through the cemetery give it the highest score. Look for it near the bottom.</dd>
+    <dt><a href="../index.html#Harmonic">Harmonic centrality</a> · face size</dt>
+    <dd>How close is everything else? Give a neighbour one point, an entity two steps away half a point, one three steps away a third, and so on. Divide the sum by the nine other entities. BURIAL has the largest face because so much of the diagram is within easy reach.</dd>
+    <dt><a href="../index.html#K-core">K-core</a> · equal volumes</dt>
+    <dd>Which entities could keep at least two neighbours if we repeatedly removed every entity with fewer than two? Try it first with VISITOR. Once VISITOR goes, SEARCH_QUERY has only MATCH left. Keep going across the drawing and eventually everything goes. Every entity belongs to the 1-core, none to a 2-core. All ten volumes are the same size.</dd>
+  </dl>
+  <p>These scores describe the drawing. The number of people buried in a section never enters the calculation.</p>
+  <p class="meta"><a href="../index.html">Return to the work</a> · <a href="#s3">Relationships</a> · <a href="#s4">Scores and calculations</a></p>
+</section>
 
 <section id="s1">
   <h2>1. What was found</h2>
@@ -382,7 +426,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;font-si
 </section>
 
 <footer>
-  <p><code>DeadSearch</code> · research annex · <code>/bzo</code> · <span class="fa" lang="fa" dir="rtl">سامانه بهشت زهرا</span> · inspected 2026-12-13 · <a href="../">DeadSearch — the work</a></p>
+  <p><code>DeadSearch</code> · research annex · <code>/bzo</code> · <span class="fa" lang="fa" dir="rtl">سامانه بهشت زهرا</span> · inspected 2026-12-13 · <a href="../index.html">DeadSearch — the work</a></p>
 </footer>
 
 </main>
